@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+
+		<meta charset="UTF-8" />
+
+		<meta name="viewport"
+			  content="width=device-width, initial-scale=1.0" />
+
+		<title>Aquisap's Portfolio</title>
+
+		<link rel="stylesheet"
+			  href="style.css" />
+
+		<style>
+
+			/* =========================
+			HOME IMAGE SIZE
+			========================= */
+
+			.hero {
+
+			grid-template-columns: 38% 62%;
+
+			}
+
+
+			.hero-image {
+
+			height: calc(100vh - 70px);
+
+			display: flex;
+
+			align-items: center;
+
+			justify-content: center;
+
+			padding: 40px;
+
+			}
+
+
+			.image-wrapper {
+
+			width: 100%;
+
+			height: 100%;
+
+			max-width: 500px;
+
+			overflow: hidden;
+
+			}
+
+
+			.hero-image img {
+
+			width: 100%;
+
+			height: 100%;
+
+			object-fit: cover;
+
+			object-position: center;
+
+			filter: grayscale(100%);
+
+			display: block;
+
+			}
+
+
+			/* =========================
+			CHOOSE IMAGE
+			========================= */
+
+			.home-image-button {
+
+			display: inline-flex;
+
+			align-items: center;
+
+			justify-content: center;
+
+			width: 180px;
+
+			height: 45px;
+
+			margin-top: 25px;
+
+			background: white;
+
+			color: #111;
+
+			border: none;
+
+			font-size: 12px;
+
+			font-weight: bold;
+
+			cursor: pointer;
+
+			transition: 0.2s;
+
+			}
+
+
+			.home-image-button:hover {
+
+			background: #ddd;
+
+			transform: translateY(-1px);
+
+			}
+
+
+			/* =========================
+			MOBILE
+			========================= */
+
+			@media (max-width: 1000px) {
+
+			.hero {
+
+			grid-template-columns: 40% 60%;
+
+			}
+
+			.hero-image {
+
+			padding: 30px;
+
+			}
+
+			}
+
+
+			@media (max-width: 700px) {
+
+			.hero {
+
+			display: block;
+
+			min-height: auto;
+
+			}
+
+
+			.hero-image {
+
+			height: 400px;
+
+			padding: 25px;
+
+			}
+
+
+			.image-wrapper {
+
+			max-width: 350px;
+
+			}
+
+			}
+
+
+			@media (max-width: 450px) {
+
+			.hero-image {
+
+			height: 350px;
+
+			padding: 20px;
+
+			}
+
+			}
+
+		</style>
+
+	</head>
+
+
+	<body class="default-page">
+
+
+		<!-- NAVIGATION -->
+
+		<header class="navbar">
+
+			<div class="logo">
+				Home Page
+			</div>
+
+
+			<nav id="mainNav">
+
+				<a href="home.html"
+				   class="active">
+					Home
+				</a>
+
+				<a href="Quiz.html">
+					Quiz
+				</a>
+
+				<a href="Laboratory.html">
+					Laboratory
+				</a>
+
+				<a href="Exam.html">
+					Exam
+				</a>
+
+			</nav>
+
+
+			<button
+				type="button"
+				class="menu"
+				id="menuButton"
+				aria-label="Open Menu">
+
+				<span></span>
+				<span></span>
+				<span></span>
+
+			</button>
+
+		</header>
+
+
+		<!-- MAIN PORTFOLIO -->
+
+		<main class="hero">
+
+
+			<!-- LEFT PHOTO -->
+
+			<section class="hero-image">
+
+				<div class="image-wrapper">
+
+					<img
+						id="profileDisplay"
+						src="profile.jpg"
+						alt="Profile Photo" />
+
+				</div>
+
+			</section>
+
+
+			<!-- RIGHT CONTENT -->
+
+			<section class="hero-content">
+
+
+				<div class="title-line">
+
+					<h1>
+						My
+					</h1>
+
+					<div></div>
+
+				</div>
+
+
+				<h1 class="portfolio-title">
+					Portfolio
+				</h1>
+
+
+				<h2 id="displayName">
+					Your Name
+				</h2>
+
+
+				<p id="displayDetails">
+					Your details will appear here.
+				</p>
+
+
+				<div class="home-buttons">
+
+					<a
+						href="index.html"
+						class="explore-btn">
+
+						Edit
+
+					</a>
+
+				</div>
+
+
+				<!-- CHOOSE IMAGE -->
+
+				<label
+					for="homeImageInput"
+					class="home-image-button">
+
+					+ CHOOSE IMAGE
+
+				</label>
+
+
+				<input
+					type="file"
+					id="homeImageInput"
+					accept="image/*"
+					hidden="" />
+
+			</section>
+
+
+			<!-- PAGE NUMBER -->
+
+			<div class="page-number">
+				Page | 01
+			</div>
+
+
+		</main>
+
+
+		<!-- JAVASCRIPT -->
+
+		<script>
+
+
+			/* =========================
+			GET SAVED INFORMATION
+			========================= */
+
+			const savedName =
+			localStorage.getItem(
+			"portfolioName"
+			);
+
+
+			const savedDetails =
+			localStorage.getItem(
+			"portfolioDetails"
+			);
+
+
+			const savedProfileImage =
+			localStorage.getItem(
+			"portfolioProfileImage"
+			);
+
+
+			/* =========================
+			DISPLAY NAME
+			========================= */
+
+			if (savedName) {
+
+			document.getElementById(
+			"displayName"
+			).textContent =
+			savedName;
+
+			}
+
+
+			/* =========================
+			DISPLAY DETAILS
+			========================= */
+
+			if (savedDetails) {
+
+			document.getElementById(
+			"displayDetails"
+			).textContent =
+			savedDetails;
+
+			}
+
+
+			/* =========================
+			DISPLAY PROFILE IMAGE
+			========================= */
+
+			if (savedProfileImage) {
+
+			document.getElementById(
+			"profileDisplay"
+			).src =
+			savedProfileImage;
+
+			}
+
+
+			/* =========================
+			CHOOSE HOME IMAGE
+			========================= */
+
+			const homeImageInput =
+			document.getElementById(
+			"homeImageInput"
+			);
+
+
+			const profileDisplay =
+			document.getElementById(
+			"profileDisplay"
+			);
+
+
+			homeImageInput.addEventListener(
+			"change",
+			function () {
+
+			const file =
+			this.files[0];
+
+
+			if (!file) {
+
+			return;
+
+			}
+
+
+			if (!file.type.startsWith("image/")) {
+
+			alert(
+			"Please choose an image file."
+			);
+
+			return;
+
+			}
+
+
+			const reader =
+			new FileReader();
+
+
+			reader.onload =
+			function (event) {
+
+			profileDisplay.src =
+			event.target.result;
+
+
+			localStorage.setItem(
+			"portfolioProfileImage",
+			event.target.result
+			);
+
+			};
+
+
+			reader.readAsDataURL(file);
+
+			}
+			);
+
+
+			/* =========================
+			MOBILE MENU
+			========================= */
+
+			const menuButton =
+			document.getElementById(
+			"menuButton"
+			);
+
+
+			const mainNav =
+			document.getElementById(
+			"mainNav"
+			);
+
+
+			if (menuButton) {
+
+			menuButton.addEventListener(
+			"click",
+			function () {
+
+			mainNav.classList.toggle(
+			"show"
+			);
+
+			}
+			);
+
+			}
+
+		</script>
+
+
+	</body>
+
+</html>

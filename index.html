@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<title>Aquisap's Portfolio</title>
+
+		<link rel="stylesheet" href="style.css" />
+	</head>
+
+	<body class="input-page">
+
+		<div class="input-container">
+
+			<div class="form-header">
+				<span>MY PORTFOLIO</span>
+			</div>
+
+			<h1>My Portfolio</h1>
+
+			<p class="form-description">
+				Enter your information to continue
+			</p>
+
+
+			<form id="portfolioForm">
+
+				<!-- NAME -->
+				<div class="form-group">
+
+					<label for="name">
+						YOUR NAME
+					</label>
+
+					<input
+						type="text"
+						id="name"
+						placeholder="Enter your name"
+						required=""
+                />
+
+				</div>
+
+
+				<!-- ABOUT -->
+				<div class="form-group">
+
+					<label for="details">
+						ABOUT YOU
+					</label>
+
+					<textarea
+						id="details"
+						placeholder="Write something about yourself..."
+						required=""
+                ></textarea>
+
+				</div>
+
+
+				<!-- PROFILE IMAGE -->
+				<div class="form-group">
+
+					<label for="profileImage">
+						PROFILE PICTURE
+					</label>
+
+					<div class="file-input">
+
+						<input
+							type="file"
+							id="profileImage"
+							accept="image/*"
+                    />
+
+						<span id="fileText">
+							Choose profile picture
+						</span>
+
+					</div>
+
+				</div>
+
+
+				<!-- IMAGE PREVIEW -->
+				<div
+					class="profile-preview"
+					id="profilePreview"
+            >
+
+					<img
+						id="previewImage"
+						src=""
+						alt="Profile Preview"
+                />
+
+				</div>
+
+
+				<!-- SAVE BUTTON -->
+				<button
+					type="submit"
+					class="form-button"
+            >
+					SAVE PROFILE
+					<span>→</span>
+				</button>
+
+			</form>
+
+
+			<p class="form-note">
+				Your information will be saved on this browser.
+			</p>
+
+		</div>
+
+
+		<script>
+
+			const form = document.getElementById("portfolioForm");
+
+			const imageInput = document.getElementById("profileImage");
+
+			const fileText = document.getElementById("fileText");
+
+			const preview = document.getElementById("profilePreview");
+
+			const previewImage = document.getElementById("previewImage");
+
+
+			/* PROFILE IMAGE PREVIEW */
+
+			imageInput.addEventListener("change", function () {
+
+			const file = this.files[0];
+
+			if (!file) {
+			return;
+			}
+
+			fileText.textContent = file.name;
+
+			const reader = new FileReader();
+
+			reader.onload = function (event) {
+
+			previewImage.src = event.target.result;
+
+			preview.classList.add("show");
+
+			};
+
+			reader.readAsDataURL(file);
+
+			});
+
+
+			/* SAVE PROFILE */
+
+			form.addEventListener("submit", function (event) {
+
+			event.preventDefault();
+
+			const name = document
+			.getElementById("name")
+			.value
+			.trim();
+
+			const details = document
+			.getElementById("details")
+			.value
+			.trim();
+
+
+			/* SAVE NAME */
+
+			localStorage.setItem(
+			"portfolioName",
+			name
+			);
+
+
+			/* SAVE DETAILS */
+
+			localStorage.setItem(
+			"portfolioDetails",
+			details
+			);
+
+
+			/* SAVE IMAGE */
+
+			if (imageInput.files.length > 0) {
+
+			const reader = new FileReader();
+
+			reader.onload = function (event) {
+
+			localStorage.setItem(
+			"portfolioProfileImage",
+			event.target.result
+			);
+
+			window.location.href = "home.html";
+
+			};
+
+			reader.readAsDataURL(
+			imageInput.files[0]
+			);
+
+			} else {
+
+			window.location.href = "home.html";
+
+			}
+
+			});
+
+		</script>
+
+	</body>
+
+</html>
